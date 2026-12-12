@@ -1,6 +1,0 @@
-<resources>
-    <dimen name="key_radius">12dp</dimen>
-    <dimen name="key_margin">3dp</dimen>
-    <dimen name="keyboard_padding">4dp</dimen>
-    <dimen name="key_height">52dp</dimen>
-</resources>

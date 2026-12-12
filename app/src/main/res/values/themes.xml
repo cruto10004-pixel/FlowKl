@@ -1,6 +1,0 @@
-<resources>
-    <style name="Theme.FlowKl" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/flow_primary</item>
-        <item name="android:windowBackground">@color/flow_surface</item>
-    </style>
-</resources>
