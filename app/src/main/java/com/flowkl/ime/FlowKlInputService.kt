@@ -147,18 +147,19 @@ class FlowKlInputService : InputMethodService() {
         }
         val margin = dp(3)
         val shape = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(top, bottom)).apply {
-            cornerRadius = dp(12).toFloat()
+            cornerRadius = dp(14).toFloat()
         }
         return TextView(this).apply {
             this.text = text
             gravity = Gravity.CENTER
             setTextColor(textColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (style == KeyStyle.NORMAL) 22f else 18f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (style == KeyStyle.NORMAL) 24f else 19f)
             setTypeface(null, Typeface.BOLD)
             background = RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), shape, null)
-            layoutParams = LinearLayout.LayoutParams(0, dp(48), weight).apply {
+            layoutParams = LinearLayout.LayoutParams(0, dp(50), weight).apply {
                 setMargins(margin, margin, margin, margin)
             }
+            elevation = dp(3).toFloat()
             isClickable = true
             setOnClickListener { onClick() }
             if (onLongPress != null) {

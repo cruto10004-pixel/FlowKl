@@ -5,12 +5,12 @@
     <color name="flow_bg_top">#1F1840</color>
     <color name="flow_bg_bottom">#0E0B1E</color>
     <color name="flow_keyboard_bg">#1A1433</color>
-    <color name="flow_key_top">#4D4478</color>
-    <color name="flow_key_bottom">#372F5A</color>
-    <color name="flow_key_special_top">#3B2F66</color>
-    <color name="flow_key_special_bottom">#291F4A</color>
-    <color name="flow_key_accent_top">#D2C2FF</color>
-    <color name="flow_key_accent_bottom">#A28AF5</color>
+    <color name="flow_key_top">#5A5089</color>
+    <color name="flow_key_bottom">#453C6E</color>
+    <color name="flow_key_special_top">#40357A</color>
+    <color name="flow_key_special_bottom">#2F2656</color>
+    <color name="flow_key_accent_top">#E2D8FF</color>
+    <color name="flow_key_accent_bottom">#B29DFA</color>
     <color name="flow_key_text">#F5F3FF</color>
     <color name="flow_key_accent_text">#1E1B2E</color>
 </resources>
