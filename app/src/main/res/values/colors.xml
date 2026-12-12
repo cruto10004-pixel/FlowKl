@@ -1,10 +1,11 @@
 <resources>
-    <color name="flow_primary">#6750A4</color>
-    <color name="flow_on_primary">#FFFFFF</color>
-    <color name="flow_surface">#FFFBFE</color>
-    <color name="flow_keyboard_bg">#E6E0EC</color>
-    <color name="flow_key">#FFFBFE</color>
-    <color name="flow_key_special">#CAC4D0</color>
-    <color name="flow_key_text">#1C1B1F</color>
-    <color name="flow_key_accent">#6750A4</color>
+    <color name="flow_primary">#B9A8F7</color>
+    <color name="flow_on_primary">#1E1D24</color>
+    <color name="flow_surface">#1E1D24</color>
+    <color name="flow_keyboard_bg">#1E1D24</color>
+    <color name="flow_key">#3A3742</color>
+    <color name="flow_key_special">#2B2934</color>
+    <color name="flow_key_text">#F3F1F8</color>
+    <color name="flow_key_accent">#B9A8F7</color>
+    <color name="flow_key_accent_text">#1E1D24</color>
 </resources>
