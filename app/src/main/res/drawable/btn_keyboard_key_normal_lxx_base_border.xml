@@ -1,15 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Soft 3D key: wide soft shadow, tight shadow, vertical gradient body (white -> gray, tinted by the theme key color) -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item >
+    <!-- wide soft shadow -->
+    <item android:top="5dp" android:left="1dp" android:right="1dp">
         <shape android:shape="rectangle">
-            <solid android:color="@color/key_bottom_bevel_lxx_base" />
-            <corners android:radius="16dp"/>
+            <solid android:color="#38000000" />
+            <corners android:radius="22dp" />
         </shape>
     </item>
-    <item android:bottom="1dp">
+    <!-- tight shadow -->
+    <item android:top="3dp">
         <shape android:shape="rectangle">
-            <solid android:color="@color/key_background_normal_lxx_base_border" />
-            <corners android:radius="16dp" />
+            <solid android:color="#66000000" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+    <!-- key body -->
+    <item android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#FFFFFF"
+                android:centerColor="#E6E3F2"
+                android:endColor="#B4B0C6" />
+            <corners android:radius="22dp" />
         </shape>
     </item>
 </layer-list>

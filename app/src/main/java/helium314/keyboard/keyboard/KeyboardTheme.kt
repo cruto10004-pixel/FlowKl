@@ -169,11 +169,11 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                 THEME_FLOWKL -> DefaultColors(
                     themeStyle,
                     hasBorders,
-                    "#A38AF0".toColorInt(), // accent: shift, enter, backspace
+                    "#B39CFA".toColorInt(), // accent: shift, enter, backspace
                     "#15112A".toColorInt(), // background
-                    "#2F2A4F".toColorInt(), // keys
-                    "#3A3360".toColorInt(), // functional keys
-                    "#2F2A4F".toColorInt(), // space bar
+                    "#413A70".toColorInt(), // keys (top of gradient)
+                    "#4A437C".toColorInt(), // functional keys
+                    "#413A70".toColorInt(), // space bar
                     "#F5F3FF".toColorInt(), // key text
                     "#9D95C7".toColorInt(), // hint text
                     "#D8CFFF".toColorInt(), // suggestion text

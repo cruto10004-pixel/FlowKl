@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/key_background_normal_lxx_base_border" />
-    <corners android:radius="16dp" />
-</shape>
+<!-- Pressed key: pushed in, no shadow, darker body -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="2dp">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#C9C6D8"
+                android:endColor="#9C98B2" />
+            <corners android:radius="22dp" />
+        </shape>
+    </item>
+</layer-list>
