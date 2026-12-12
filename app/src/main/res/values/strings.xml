@@ -5,7 +5,7 @@
     <string name="setup_step_select">2. Выбрать FlowKl как способ ввода</string>
     <string name="key_shift">⇧</string>
     <string name="key_delete">⌫</string>
-    <string name="key_symbols">?123</string>
+    <string name="key_symbols">\?123</string>
     <string name="key_lang">🌐</string>
     <string name="key_enter">↵</string>
     <string name="key_space">пробел</string>

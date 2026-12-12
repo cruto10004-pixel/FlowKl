@@ -1,0 +1,6 @@
+<resources>
+    <style name="Theme.FlowKl" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/flow_primary</item>
+        <item name="android:windowBackground">@color/flow_surface</item>
+    </style>
+</resources>
