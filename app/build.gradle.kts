@@ -5,7 +5,7 @@ plugins {
 
 // Ключ подписи берётся из переменных окружения (GitHub Secrets в CI).
 // Без них сборка идёт стандартным debug-ключом.
-val keystorePath: String? = System.getenv("FLOWKL_KEYSTORE_PATH")
+val keystorePath: String? = System.getenv("FLOWKL_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
 
 android {
     namespace = "com.flowkl"
