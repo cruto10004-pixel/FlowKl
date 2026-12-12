@@ -1,0 +1,10 @@
+<resources>
+    <color name="flow_primary">#6750A4</color>
+    <color name="flow_on_primary">#FFFFFF</color>
+    <color name="flow_surface">#FFFBFE</color>
+    <color name="flow_keyboard_bg">#E6E0EC</color>
+    <color name="flow_key">#FFFBFE</color>
+    <color name="flow_key_special">#CAC4D0</color>
+    <color name="flow_key_text">#1C1B1F</color>
+    <color name="flow_key_accent">#6750A4</color>
+</resources>
