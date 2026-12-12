@@ -7,3 +7,6 @@ app/build/
 *.apk
 *.aab
 .DS_Store
+
+# Ключи подписи не коммитим
+*.jks

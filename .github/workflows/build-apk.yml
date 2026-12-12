@@ -21,7 +21,18 @@ jobs:
         with:
           gradle-version: 8.9
 
+      - name: Decode signing keystore
+        if: ${{ secrets.KEYSTORE_BASE64 != '' }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/flowkl.jks"
+
       - name: Build debug APK
+        env:
+          FLOWKL_KEYSTORE_PATH: ${{ secrets.KEYSTORE_BASE64 != '' && format('{0}/flowkl.jks', runner.temp) || '' }}
+          FLOWKL_STORE_PASSWORD: ${{ secrets.FLOWKL_STORE_PASSWORD }}
+          FLOWKL_KEY_ALIAS: ${{ secrets.FLOWKL_KEY_ALIAS }}
+          FLOWKL_KEY_PASSWORD: ${{ secrets.FLOWKL_KEY_PASSWORD }}
         run: gradle :app:assembleDebug --no-daemon
 
       - uses: actions/upload-artifact@v4
