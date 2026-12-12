@@ -17,5 +17,12 @@ object Layouts {
         listOf("z", "x", "c", "v", "b", "n", "m")
     )
 
+    /** Режим «?123»: цифры и символы. Одинаковы для обоих языков. */
+    val symbols = listOf(
+        listOf("1", "2", "3", "4", "5", "6", "7", "8", "9", "0"),
+        listOf("@", "#", "₽", "&", "-", "+", "(", ")", "/", "*"),
+        listOf("!", "?", "\"", "'", ":", ";", "%", "=")
+    )
+
     fun rows(lang: Lang): List<List<String>> = if (lang == Lang.RU) ru else en
 }

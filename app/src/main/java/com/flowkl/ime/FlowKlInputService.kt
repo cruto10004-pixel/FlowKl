@@ -1,6 +1,7 @@
 package com.flowkl.ime
 
 import android.content.res.ColorStateList
+import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.inputmethodservice.InputMethodService
@@ -19,28 +20,41 @@ import com.flowkl.ime.Layouts.Lang
 class FlowKlInputService : InputMethodService() {
 
     private enum class KeyStyle { NORMAL, SPECIAL, ACCENT }
+    private enum class Mode { LETTERS, SYMBOLS }
 
     private var lang = Lang.RU
+    private var mode = Mode.LETTERS
     private var shift = false
     private var root: LinearLayout? = null
 
     override fun onCreateInputView(): View {
         val view = layoutInflater.inflate(R.layout.keyboard_view, null) as LinearLayout
         root = view
-        // Отступ снизу = высота системной панели навигации, чтобы клавиатура не перекрывала её.
-        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-            val nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom
-            v.setPadding(dp(4), dp(4), dp(4), dp(6) + nav)
-            insets
-        }
+        view.background = GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(getColor(R.color.flow_bg_top), getColor(R.color.flow_bg_bottom))
+        )
+        updateBottomPadding(view)
         rebuild()
         return view
     }
 
     override fun onStartInputView(info: EditorInfo?, restarting: Boolean) {
         super.onStartInputView(info, restarting)
+        root?.let { updateBottomPadding(it) }
         rebuild()
-        root?.let { ViewCompat.requestApplyInsets(it) }
+    }
+
+    /**
+     * Поднимает клавиатуру над системной панелью (кнопки «назад/домой» и т.п.).
+     * Берём максимум из реальных insets и высоты панели навигации из системы, плюс запас.
+     */
+    private fun updateBottomPadding(v: View) {
+        val insetBottom = ViewCompat.getRootWindowInsets(v)
+            ?.getInsets(WindowInsetsCompat.Type.navigationBars())?.bottom ?: 0
+        val resId = resources.getIdentifier("navigation_bar_height", "dimen", "android")
+        val frameworkNav = if (resId > 0) resources.getDimensionPixelSize(resId) else 0
+        v.setPadding(dp(4), dp(4), dp(4), maxOf(insetBottom, frameworkNav) + dp(14))
     }
 
     private fun rebuild() {
@@ -48,16 +62,20 @@ class FlowKlInputService : InputMethodService() {
         container.removeAllViews()
         container.addView(toolbar())
 
-        Layouts.rows(lang).forEachIndexed { index, row ->
+        val rows = if (mode == Mode.SYMBOLS) Layouts.symbols else Layouts.rows(lang)
+        rows.forEachIndexed { index, row ->
             val rowView = newRow()
-            if (index == 2) {
+            if (index == 2 && mode == Mode.LETTERS) {
                 rowView.addView(keyView(
                     getString(R.string.key_shift), 1.5f,
                     if (shift) KeyStyle.ACCENT else KeyStyle.SPECIAL
                 ) { toggleShift() })
             }
             row.forEach { ch ->
-                rowView.addView(charKey(if (shift) ch.uppercase() else ch))
+                rowView.addView(
+                    if (mode == Mode.LETTERS) charKey(if (shift) ch.uppercase() else ch)
+                    else punctKey(ch)
+                )
             }
             if (index == 2) {
                 rowView.addView(keyView(getString(R.string.key_delete), 1.5f, KeyStyle.SPECIAL) { deleteChar() })
@@ -66,7 +84,12 @@ class FlowKlInputService : InputMethodService() {
         }
 
         val bottom = newRow()
-        bottom.addView(keyView(getString(R.string.key_symbols), 1.5f, KeyStyle.SPECIAL) { })
+        val modeLabel = when {
+            mode == Mode.SYMBOLS && lang == Lang.RU -> "АБВ"
+            mode == Mode.SYMBOLS -> "ABC"
+            else -> getString(R.string.key_symbols)
+        }
+        bottom.addView(keyView(modeLabel, 1.5f, KeyStyle.SPECIAL) { toggleMode() })
         bottom.addView(keyView("☺", 1f, KeyStyle.SPECIAL) { })
         bottom.addView(punctKey(","))
         bottom.addView(keyView(langLabel(), 4f, KeyStyle.NORMAL, onLongPress = { switchLang() }) {
@@ -114,23 +137,26 @@ class FlowKlInputService : InputMethodService() {
         onLongPress: (() -> Unit)? = null,
         onClick: () -> Unit
     ): TextView {
-        val (fill, textColor) = when (style) {
-            KeyStyle.NORMAL -> getColor(R.color.flow_key) to getColor(R.color.flow_key_text)
-            KeyStyle.SPECIAL -> getColor(R.color.flow_key_special) to getColor(R.color.flow_key_text)
-            KeyStyle.ACCENT -> getColor(R.color.flow_key_accent) to getColor(R.color.flow_key_accent_text)
+        val (top, bottom, textColor) = when (style) {
+            KeyStyle.NORMAL -> Triple(
+                getColor(R.color.flow_key_top), getColor(R.color.flow_key_bottom), getColor(R.color.flow_key_text))
+            KeyStyle.SPECIAL -> Triple(
+                getColor(R.color.flow_key_special_top), getColor(R.color.flow_key_special_bottom), getColor(R.color.flow_key_text))
+            KeyStyle.ACCENT -> Triple(
+                getColor(R.color.flow_key_accent_top), getColor(R.color.flow_key_accent_bottom), getColor(R.color.flow_key_accent_text))
         }
         val margin = dp(3)
-        val shape = GradientDrawable().apply {
-            setColor(fill)
-            cornerRadius = dp(10).toFloat()
+        val shape = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, intArrayOf(top, bottom)).apply {
+            cornerRadius = dp(12).toFloat()
         }
         return TextView(this).apply {
             this.text = text
             gravity = Gravity.CENTER
             setTextColor(textColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (style == KeyStyle.NORMAL) 22f else 18f)
+            setTypeface(null, Typeface.BOLD)
             background = RippleDrawable(ColorStateList.valueOf(0x33FFFFFF), shape, null)
-            layoutParams = LinearLayout.LayoutParams(0, dp(46), weight).apply {
+            layoutParams = LinearLayout.LayoutParams(0, dp(48), weight).apply {
                 setMargins(margin, margin, margin, margin)
             }
             isClickable = true
@@ -164,6 +190,12 @@ class FlowKlInputService : InputMethodService() {
 
     private fun toggleShift() {
         shift = !shift
+        rebuild()
+    }
+
+    private fun toggleMode() {
+        mode = if (mode == Mode.LETTERS) Mode.SYMBOLS else Mode.LETTERS
+        shift = false
         rebuild()
     }
 
