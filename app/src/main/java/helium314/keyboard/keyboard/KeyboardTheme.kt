@@ -52,6 +52,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         const val THEME_LIGHT = "light"
         const val THEME_HOLO_WHITE = "holo_white"
         const val THEME_DARK = "dark"
+        const val THEME_FLOWKL = "flowkl"
         const val THEME_DARKER = "darker"
         const val THEME_BLACK = "black"
         const val THEME_DYNAMIC = "dynamic"
@@ -66,6 +67,7 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
         const val THEME_SAND = "sand"
         const val THEME_VIOLETTE = "violette"
         fun getAvailableDefaultColors(prefs: SharedPreferences, isNight: Boolean) = listOfNotNull(
+            THEME_FLOWKL,
             if (!isNight) THEME_LIGHT else null, THEME_DARK,
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) THEME_DYNAMIC else null,
             if (prefs.getString(Settings.PREF_THEME_STYLE, Defaults.PREF_THEME_STYLE) == STYLE_HOLO) THEME_HOLO_WHITE else null,
@@ -162,6 +164,21 @@ private constructor(val themeId: Int, @JvmField val mStyleId: Int) {
                     ContextCompat.getColor(context, R.color.key_background_normal_lxx_light_border),
                     ContextCompat.getColor(context, R.color.key_text_color_lxx_light),
                     ContextCompat.getColor(context, R.color.key_hint_letter_color_lxx_light),
+                    keyboardBackground = backgroundImage
+                )
+                THEME_FLOWKL -> DefaultColors(
+                    themeStyle,
+                    hasBorders,
+                    "#B9A8F7".toColorInt(), // accent: shift, enter, backspace
+                    "#15112A".toColorInt(), // background
+                    "#3E3670".toColorInt(), // keys
+                    "#2F2857".toColorInt(), // functional keys
+                    "#2F2B4D".toColorInt(), // space bar
+                    "#F5F3FF".toColorInt(), // key text
+                    "#9D95C7".toColorInt(), // hint text
+                    "#D8CFFF".toColorInt(), // suggestion text
+                    "#9D95C7".toColorInt(), // space bar text
+                    "#B9A8F7".toColorInt(), // gesture trail
                     keyboardBackground = backgroundImage
                 )
                 THEME_DARK -> DefaultColors(
